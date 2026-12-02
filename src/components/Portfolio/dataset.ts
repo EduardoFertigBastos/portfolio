@@ -1,11 +1,8 @@
-import { enAddPosts, ptAddPosts } from './projects/addpost';
 import { enAnalysis, ptAnalysis } from './projects/analysis';
 import { enFormAnonymous, ptFormAnonymous } from './projects/anonymousform';
 import { enByNani, ptByNani } from './projects/bynani';
 import { enClinica, ptClinica } from './projects/clinica';
-import { enEcoleta, ptEcoleta } from './projects/ecoleta';
 import { enGithubUsers, ptGithubUsers } from './projects/githubusers';
-import { enGobarber, ptGobarber } from './projects/gobarber';
 import { enPfcli, ptPfcli } from './projects/pfcli';
 import { enSpotifyCity, ptSpotifyCity } from './projects/spotifycity';
 
@@ -20,9 +17,6 @@ const dataset = {
       enPfcli,
       enClinica,
       enByNani,
-      enEcoleta,
-      enGobarber,
-      enAddPosts,
       // enAnalysis,
       // enSpotifyCity,
       // enGithubUsers,
@@ -38,9 +32,6 @@ const dataset = {
       ptPfcli,
       ptClinica,
       ptByNani,
-      ptEcoleta,
-      ptGobarber,
-      ptAddPosts,
       // ptAnalysis,
       // ptSpotifyCity,
       // ptGithubUsers,
