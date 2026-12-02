@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/portfolio/static/css/main.85758b9b.css",
-    "main.js": "/portfolio/static/js/main.72074551.js",
+    "main.js": "/portfolio/static/js/main.0a07a721.js",
     "static/media/curriculo-eduardofertigbastos.pdf": "/portfolio/static/media/curriculo-eduardofertigbastos.448e12247b048bf64bdb.pdf",
     "static/media/resume-eduardofertigbastos.pdf": "/portfolio/static/media/resume-eduardofertigbastos.448e12247b048bf64bdb.pdf",
     "static/media/10.webp": "/portfolio/static/media/10.642b89b43e4de6f31f06.webp",
@@ -34,10 +34,10 @@
     "static/media/usa.webp": "/portfolio/static/media/usa.a94f661bf33fb3e9d095.webp",
     "index.html": "/portfolio/index.html",
     "main.85758b9b.css.map": "/portfolio/static/css/main.85758b9b.css.map",
-    "main.72074551.js.map": "/portfolio/static/js/main.72074551.js.map"
+    "main.0a07a721.js.map": "/portfolio/static/js/main.0a07a721.js.map"
   },
   "entrypoints": [
     "static/css/main.85758b9b.css",
-    "static/js/main.72074551.js"
+    "static/js/main.0a07a721.js"
   ]
 }
