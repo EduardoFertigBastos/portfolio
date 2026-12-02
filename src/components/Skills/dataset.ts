@@ -10,10 +10,15 @@ const dataset = {
     skills: [
       {
         id: 'frontend',
-        title: 'Frontend Engineering',
-        subtitle: 'Storefronts and server-rendered web applications',
+        title: 'E-commerce Frontend Engineering',
+        subtitle: 'React, Next.js, and TypeScript',
         icon: BsBraces,
-        list: [...frontendStack, 'Server-side rendering (SSR)', 'Internationalization (i18n)'],
+        list: [
+          ...frontendStack,
+          'Server-side rendering (SSR)',
+          'Internationalization (i18n)',
+          'Responsive interfaces with HTML, CSS, and Tailwind CSS',
+        ],
       },
       {
         id: 'architecture',
@@ -23,8 +28,9 @@ const dataset = {
         list: [
           'Design systems and reusable components',
           'Frontend monorepos',
-          'Core Web Vitals (LCP, INP, CLS)',
+          'Core Web Vitals (LCP, INP, CLS) and Lighthouse audits',
           'Web accessibility (WCAG)',
+          'Technical SEO',
           'A/B testing',
         ],
       },
@@ -63,10 +69,15 @@ const dataset = {
     skills: [
       {
         id: 'frontend',
-        title: 'Engenharia de Front-end',
-        subtitle: 'Lojas virtuais e aplicações com renderização no servidor',
+        title: 'Front-end para e-commerce',
+        subtitle: 'React, Next.js e TypeScript',
         icon: BsBraces,
-        list: [...frontendStack, 'Renderização no servidor (SSR)', 'Internacionalização (i18n)'],
+        list: [
+          ...frontendStack,
+          'Renderização no servidor (SSR)',
+          'Internacionalização (i18n)',
+          'Interfaces responsivas com HTML, CSS e Tailwind CSS',
+        ],
       },
       {
         id: 'architecture',
@@ -76,8 +87,9 @@ const dataset = {
         list: [
           'Design systems e componentes reutilizáveis',
           'Monorepos de front-end',
-          'Core Web Vitals (LCP, INP, CLS)',
+          'Core Web Vitals (LCP, INP, CLS) e auditorias com Lighthouse',
           'Acessibilidade web (WCAG)',
+          'SEO técnico',
           'Testes A/B',
         ],
       },
