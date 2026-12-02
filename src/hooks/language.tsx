@@ -1,29 +1,22 @@
 import React, { PropsWithChildren, createContext, useContext, useState } from 'react';
 
 
+type Language = 'en' | 'pt';
+
 interface LangContextData {
-  language: string;
-  getLanguage(): 'en'|'pt';
-  setLanguage(lang: string): void;
+  language: Language;
+  getLanguage(): Language;
+  setLanguage(lang: Language): void;
 }
 
 const LangContext = createContext<LangContextData>({} as LangContextData);
 
 export const LangProvider: React.FC<PropsWithChildren<{}>> = ({ children }) => {
-  const [language, setLanguage] = useState<string>(() => {
-    return navigator.language;
-  });
+  const [language, setLanguage] = useState<Language>('en');
 
-  const getLanguage = () => {
-    if (language.includes('pt')) {
-      return 'pt'
-    }
-  
-    return 'en';
-  }
   return (
     <LangContext.Provider
-      value={{ language, getLanguage, setLanguage }}
+      value={{ language, getLanguage: () => language, setLanguage }}
     >
       {children}
     </LangContext.Provider>

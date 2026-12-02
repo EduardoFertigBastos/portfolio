@@ -15,6 +15,7 @@ const Header: React.FC = () => {
   const { getLanguage, setLanguage } = useLanguage();
   const language = getLanguage();
   const isPortuguese = language === 'pt';
+  const languageName = isPortuguese ? 'Português' : 'English';
   const [menuOpen, setMenuOpen] = useState(false);
   const [dark, setDark] = useState(() => localStorage.getItem('selected-theme') === 'dark');
   const menuToggle = useRef<HTMLButtonElement>(null);
@@ -67,11 +68,12 @@ const Header: React.FC = () => {
           <button
             type="button"
             className="nav__control"
+            aria-label={`${languageName}. ${isPortuguese ? 'Mudar para inglês' : 'Switch to Portuguese'}`}
             onClick={() => setLanguage(isPortuguese ? 'en' : 'pt')}
           >
             <MdOutlineGTranslate aria-hidden="true" />
-            <span lang={isPortuguese ? 'en' : 'pt-BR'}>{isPortuguese ? 'English' : 'Português'}</span>
-            <Flag src={isPortuguese ? usa : brazil} alt="" />
+            <span>{languageName}</span>
+            <Flag src={isPortuguese ? brazil : usa} alt="" />
           </button>
           <button
             ref={menuToggle}
