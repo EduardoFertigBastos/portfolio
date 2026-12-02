@@ -39,22 +39,6 @@ const skills = [
 	postgresql,
 ];
 
-const images = [
-	p1,
-	p2,
-	p3,
-	p4,
-	p5,
-	p6,
-	p7,
-	p8,
-	p9,
-	p10,
-	p11,
-	p12,
-	p13,
-];
-
 export const enFormAnonymous = {
 	id: 'anonymousform',
   title: "Anonymous Internal Assessment System",
@@ -65,7 +49,21 @@ export const enFormAnonymous = {
 	The system also provides a dashboard that includes a calendar, allowing for the visualization of all scheduled applications. Additionally, graphs detailing responses to questions are presented, either by application or by form.\n\n
 	
 	Regarding the architecture, the application was built using Next.js for the front-end, leveraging the componentization provided by React and the Server-Side Render offered by Next. The backend was developed in Node.js, supported by Next.js. The ORM used was Prisma, and for data validations, Zod was implemented.`,
-	images,
+	images: [
+    { src: p1, alt: "Dashboard with a calendar of scheduled assessments and a chart of form activity" },
+    { src: p2, alt: "An assessment with a multiple-choice math question" },
+    { src: p3, alt: "Confirmation dialog for submitting a completed assessment" },
+    { src: p4, alt: "Donut chart summarizing answers to a question across assessments" },
+    { src: p5, alt: "Donut chart summarizing answers for one scheduled assessment" },
+    { src: p6, alt: "Question editor with fields for the prompt and answer options" },
+    { src: p7, alt: "First step of duplicating a form, with fields for its details" },
+    { src: p8, alt: "Second step of duplicating a form, with a selection of questions to copy" },
+    { src: p9, alt: "Group list with member counts and actions for each group" },
+    { src: p10, alt: "Drop-down list for selecting several group members" },
+    { src: p11, alt: "Group editor with a list of its members" },
+    { src: p12, alt: "Dialog asking for confirmation before deleting a question" },
+    { src: p13, alt: "Sign-in form with email and password fields" },
+  ],
   skills,
 };
 
@@ -79,6 +77,20 @@ export const ptFormAnonymous = {
 	O sistema também oferece um dashboard que inclui um calendário, permitindo visualizar todas as aplicações programadas. Além disso, são apresentados gráficos que detalham as respostas das questões visualizadas ou por aplicação ou por formulário.\n\n
 	
 	Quanto à arquitetura, a aplicação foi construída utilizando Next.js para o front-end, aproveitando a componentização fornecida pelo React e o Server Side Render oferecido pelo Next. O backend foi desenvolvido em Node.js, que é suportado pelo Next.js. O ORM utilizado foi o Prisma, e para validações de dados foi implementado Zod.`,
-	images,
+	images: [
+    { src: p1, alt: "Painel com calendário de avaliações agendadas e gráfico da atividade dos formulários" },
+    { src: p2, alt: "Avaliação com uma questão de matemática de múltipla escolha" },
+    { src: p3, alt: "Confirmação de envio de uma avaliação preenchida" },
+    { src: p4, alt: "Gráfico de rosca com o resumo das respostas a uma questão em várias avaliações" },
+    { src: p5, alt: "Gráfico de rosca com o resumo das respostas de uma aplicação da avaliação" },
+    { src: p6, alt: "Editor de questões com campos para o enunciado e opções de resposta" },
+    { src: p7, alt: "Primeira etapa da duplicação de um formulário, com campos para os dados" },
+    { src: p8, alt: "Segunda etapa da duplicação de um formulário, com seleção de questões a copiar" },
+    { src: p9, alt: "Lista de grupos com contagem de membros e ações por grupo" },
+    { src: p10, alt: "Lista suspensa para selecionar vários membros do grupo" },
+    { src: p11, alt: "Editor de grupo com a lista de membros" },
+    { src: p12, alt: "Diálogo de confirmação para excluir uma questão" },
+    { src: p13, alt: "Formulário de login com campos de e-mail e senha" },
+  ],
   skills,
 }

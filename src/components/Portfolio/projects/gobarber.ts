@@ -32,14 +32,6 @@ const skills = [
 	html,
 ];
 
-const images = [
-  s1,
-	s2,
-	s3,
-	s4,
-	s7
-];
-
 export const enGobarber = {
 	id: 'gobarber',
   title: "GoBarber",
@@ -52,7 +44,13 @@ export const enGobarber = {
 	The React Native mobile application provides users with a seamless experience, with easy access to all service providers registered on the platform. With an attractive and highly interactive user interface, the mobile application offers a rich and engaging user experience.\n\n
 	
 	In summary, GoBarber is a technically and architecturally impressive application that utilizes the latest technologies to offer a comprehensive scheduling platform for barbershops and beauty salons. With a powerful Node.js REST API and a highly responsive ReactJS front-end, combined with cutting-edge mobile application in React Native, GoBarber is an application that represents the best of cutting-edge technology.`,
-	images,
+	images: [
+    { src: s1, alt: "GoBarber sign-in form beside a photograph of a haircut" },
+    { src: s2, alt: "Account registration form beside a photograph of a barbershop" },
+    { src: s3, alt: "Appointment calendar showing a day with no bookings" },
+    { src: s4, alt: "Profile editor with fields for an avatar, contact information, and password" },
+    { src: s7, alt: "Appointment calendar showing a morning booking and an empty afternoon" },
+  ],
   skills,
 };
 
@@ -68,6 +66,12 @@ export const ptGobarber = {
 	O aplicativo móvel em React Native oferece aos usuários uma experiência perfeita, com acesso fácil a todos os prestadores de serviços cadastrados na plataforma. Com uma interface de usuário atraente e altamente interativa, o aplicativo móvel oferece uma experiência de usuário rica e envolvente.\n\n
 	
 	Em resumo, o GoBarber é uma aplicação técnica e arquitetonicamente impressionante que utiliza as mais recentes tecnologias para oferecer uma plataforma completa de agendamento de serviços para barbearias e salões de beleza. Com uma API REST poderosa em Node.js e um front-end altamente responsivo em ReactJS, combinados com um aplicativo móvel de ponta em React Native, o GoBarber é uma aplicação que representa o melhor da tecnologia de ponta.`,
-	images,
+	images: [
+    { src: s1, alt: "Formulário de login do GoBarber ao lado de uma foto de corte de cabelo" },
+    { src: s2, alt: "Formulário de cadastro ao lado de uma foto de barbearia" },
+    { src: s3, alt: "Calendário de agendamentos com um dia sem reservas" },
+    { src: s4, alt: "Editor de perfil com campos para foto, contato e senha" },
+    { src: s7, alt: "Calendário de agendamentos com uma reserva pela manhã e a tarde livre" },
+  ],
   skills,
 }

@@ -1,63 +1,24 @@
-import React from "react";
+import React, { useId } from 'react';
 
-import Modal from "react-modal";
-
-import {
-	Body,
-	CloseButton,
-	Icon,
-} from "./styles";
-
-const customStyles = {
-	overlay: {
-		top: 0,
-		left: 0,
-		right: 0,
-		bottom: 0,
-		backgroundColor: "rgba(75, 69, 69, 0.75)",
-	},
-	content: {
-		top: "50%",
-		left: "50%",
-		right: "auto",
-		bottom: "auto",
-		width: "70%",
-		backgroundColor: "transparent",
-		border: 'none',
-		borderRadius: "10px",
-		marginRight: "-50%",
-		transform: "translate(-50%, -50%)",
-	},
-};
+import ProjectImage from '../../interface/ProjectImage';
+import ProjectDialog from '../ProjectDialog';
 
 interface Props {
-	isOpen: boolean;
-	setIsOpen: (isOpen: boolean) => void;
-	image: string;
+  onClose: () => void;
+  image: ProjectImage;
 }
 
-Modal.setAppElement("#root");
+const ModalImage: React.FC<Props> = ({ onClose, image }) => {
+  const titleId = useId();
 
-const ModalImage: React.FC<Props> = ({ isOpen, setIsOpen, image }) => {
-	function closeModal() {
-		setIsOpen(false);
-	}
-	return (
-		<Modal
-			id='modal-imagem'
-			isOpen={isOpen}
-			style={customStyles}
-			contentLabel='Example Modal'
-			onRequestClose={closeModal}
-			shouldCloseOnOverlayClick={true}
-			shouldCloseOnEsc={true}>
-			<Body>
-				<img src={image} alt='zoomed' />
-				
-				<Icon onClick={closeModal}/>
-			</Body>
-		</Modal>
-	);
+  return (
+    <ProjectDialog labelledBy={titleId} onClose={onClose} image>
+      <figure className="project-dialog__figure">
+        <img src={image.src} alt={image.alt} />
+        <figcaption id={titleId} className="visually-hidden">{image.alt}</figcaption>
+      </figure>
+    </ProjectDialog>
+  );
 };
 
 export default ModalImage;

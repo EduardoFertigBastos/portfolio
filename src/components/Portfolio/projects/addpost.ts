@@ -20,12 +20,6 @@ const skills = [
 	html,
 ];
 
-const images = [
-  addpost2,
-  addpost3,
-	addpost,
-];
-
 export const enAddPosts = {
 	id: 'addposts',
   title: "Add Posts",
@@ -34,7 +28,11 @@ export const enAddPosts = {
 	The application allows users to create posts including an image, title, and message, adding them to an organized and easily accessible list. Additionally, users can also remove unwanted posts with a single click on an intuitive button. \n\n
 	
 	With a responsive interface designed with the best design practices, this project ensures a smooth and satisfying user experience regardless of the device used.`,
-	images,
+	images: [
+    { src: addpost2, alt: "Empty post editor above a feed of published items" },
+    { src: addpost3, alt: "Feed showing a newly published post with its thumbnail" },
+    { src: addpost, alt: "Post editor with an image, title, and message ready to publish" },
+  ],
   skills,
 };
 
@@ -46,6 +44,10 @@ export const ptAddPosts = {
 	A aplicação permite que os usuários cadastrem posts, incluindo uma imagem, um título e uma mensagem, adicionando-os a uma lista organizada e facilmente acessível. Além disso, os usuários também podem remover posts indesejados com um único clique em um botão intuitivo.\n\n
 	
 	Com uma interface responsiva e desenvolvida com as melhores práticas de design, este projeto garante uma experiência do usuário fluida e satisfatória, independentemente do dispositivo utilizado.`,
-	images,
+	images: [
+    { src: addpost2, alt: "Editor de postagem vazio acima de uma lista de itens publicados" },
+    { src: addpost3, alt: "Lista com uma nova postagem publicada e sua miniatura" },
+    { src: addpost, alt: "Editor de postagem com imagem, título e mensagem prontos para publicação" },
+  ],
   skills,
 }

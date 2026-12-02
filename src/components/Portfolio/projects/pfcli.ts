@@ -38,20 +38,6 @@ const skills = [
 	postgresql
 ];
 
-const images = [
-	p1,
-	p2,
-	p3,
-	p4,
-	p5,
-	p6,
-	p7,
-	p8,
-	p9,
-	p10,
-	p11,
-];
-
 export const enPfcli = {
 	id: 'pfcli',
   title: "Points for Special Diet People",
@@ -62,7 +48,19 @@ export const enPfcli = {
 	The application features a filter function that allows the user to filter products based on categories, ensuring that only suitable products are displayed. The filter is saved in local storage for easy access in the future.\n\n
 	
 	The project leverages advanced technologies such as React JS and Node.js to ensure good performance and a smooth user experience. Additionally, the use of TypeScript helps maintain code quality, making it easier to maintain and allowing for future development.`,
-	images,
+	images: [
+    { src: p1, alt: "Localimentos sign-in form beside a café interior" },
+    { src: p2, alt: "Localimentos welcome page with options to register a business or open the map" },
+    { src: p3, alt: "Product catalog with photos, prices, and actions on each product card" },
+    { src: p4, alt: "Business registration form with a place to upload a photo" },
+    { src: p5, alt: "Business registration fields and a map for locating the address" },
+    { src: p6, alt: "Address confirmation with a map marker, address fields, and a save button" },
+    { src: p7, alt: "Product registration form with photo, price, and category fields" },
+    { src: p8, alt: "Product category management table with editing actions" },
+    { src: p9, alt: "Map with photo markers for nearby businesses" },
+    { src: p10, alt: "Desktop view of a business with contact details, dietary filters, and a product list" },
+    { src: p11, alt: "Mobile view of a business with contact details above the dietary filters and products" },
+  ],
   skills,
 };
 
@@ -76,6 +74,18 @@ export const ptPfcli = {
 	A aplicação possui uma função de filtro que permite ao usuário filtrar produtos com base nas categorias, garantindo que apenas produtos adequados sejam exibidos. O filtro é salvo no armazenamento local para manter a preferência do usuário pro futuro.\n\n
 	
 	O projeto aproveita tecnologias avançadas, como React JS e Node.js, para garantir uma boa performance e uma experiência de usuário suave. Além disso, o uso do TypeScript ajuda a manter a qualidade do código, tornando mais fácil de manter e permitindo futuros desenvolvimentos.`,
-	images,
+	images: [
+    { src: p1, alt: "Formulário de login do Localimentos ao lado de uma foto de cafeteria" },
+    { src: p2, alt: "Página inicial do Localimentos com opções para cadastrar um estabelecimento ou abrir o mapa" },
+    { src: p3, alt: "Catálogo com fotos, preços e ações em cada cartão de produto" },
+    { src: p4, alt: "Formulário de cadastro de estabelecimento com campo para enviar uma foto" },
+    { src: p5, alt: "Campos de cadastro do estabelecimento e mapa para localizar o endereço" },
+    { src: p6, alt: "Confirmação do endereço com marcador no mapa, campos de endereço e botão de salvar" },
+    { src: p7, alt: "Formulário de cadastro de produto com campos de foto, preço e categoria" },
+    { src: p8, alt: "Tabela de gerenciamento de categorias de produtos com ações de edição" },
+    { src: p9, alt: "Mapa com marcadores com fotos de estabelecimentos próximos" },
+    { src: p10, alt: "Visualização em computador de um estabelecimento com contatos, filtros alimentares e lista de produtos" },
+    { src: p11, alt: "Visualização móvel de um estabelecimento com contatos acima dos filtros alimentares e produtos" },
+  ],
   skills,
 }

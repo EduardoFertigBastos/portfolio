@@ -2,68 +2,72 @@ import React, { useState } from 'react';
 
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 
+import { useLanguage } from 'hooks/language';
+
+import galleryLabels from '../galleryLabels';
+import ProjectImage from '../interface/ProjectImage';
 import ModalImage from '../ModalProject/ModalImage';
 
-import { Bolinha, ContainerBolinhas, Img, LeftArrow, RightArrow, Slider,  } from './styles';
-
-interface IImageSliderProps {
-  slides: string[];
-  title: string;
+interface Props {
+  slides: ProjectImage[];
 }
 
-const ImageSlider: React.FC<IImageSliderProps> = ({ slides, title, ...rest }) => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [open, setOpen] = useState(false);
+const ImageSlider: React.FC<Props> = ({ slides }) => {
+  const { getLanguage } = useLanguage();
+  const labels = galleryLabels[getLanguage()];
+  const [current, setCurrent] = useState(0);
+  const [isImageOpen, setIsImageOpen] = useState(false);
+  const image = slides[current];
 
-  function goToPrevious()
-  {
-    const isFirstSlide = currentIndex === 0;
-    const newIndex = isFirstSlide ? slides.length - 1 : currentIndex - 1;
-    setCurrentIndex(newIndex);
+  function move(direction: number) {
+    setCurrent(index => (index + direction + slides.length) % slides.length);
   }
-  
-  function goToNext()
-  {
-    const isLastSlide = currentIndex === slides.length - 1;
-    const newIndex = isLastSlide ? 0 : currentIndex + 1;
-    setCurrentIndex(newIndex);
-  }
+
+  if (!image) return null;
 
   return (
-    <>
-      <Slider>
-        {currentIndex !== 0 && slides.length > 0 &&
-          <LeftArrow onClick={goToPrevious}>
-            <IoIosArrowBack />
-          </LeftArrow>
-        }
-        {currentIndex !== slides.length - 1 && slides.length > 0 &&
-          <RightArrow onClick={goToNext}>
-            <IoIosArrowForward />
-          </RightArrow>
-
-        }
-        
-        <Img src={slides[currentIndex]} 
-          alt={`${title}-${currentIndex}`} 
-          onClick={() => setOpen(true)}/>
-      </Slider>
-      <ContainerBolinhas>
-        {slides.map((slide, index) => (
-          <Bolinha key={index} 
-            active={index === currentIndex} 
-            onClick={() => setCurrentIndex(index)}
-          />
-        ))}
-      </ContainerBolinhas>
-      
-      <ModalImage 
-          isOpen={open} 
-          setIsOpen={setOpen}
-          image={slides[currentIndex]}
-        />
-    </>
-
+    <div className="project-gallery" role="group" aria-label={labels.gallery}>
+      <button
+        type="button"
+        className="image-trigger"
+        aria-label={`${labels.enlarge}: ${image.alt}`}
+        aria-haspopup="dialog"
+        onClick={() => setIsImageOpen(true)}
+      >
+        <img src={image.src} alt={image.alt} />
+      </button>
+      <p className="project-gallery__caption" role="status" aria-atomic="true">
+        {labels.position(current, slides.length)}. {image.alt}
+      </p>
+      {slides.length > 1 && (
+        <>
+          <div className="project-gallery__arrows">
+            <button type="button" className="icon-button" aria-label={labels.previous} onClick={() => move(-1)}>
+              <IoIosArrowBack aria-hidden="true" />
+            </button>
+            <button type="button" className="icon-button" aria-label={labels.next} onClick={() => move(1)}>
+              <IoIosArrowForward aria-hidden="true" />
+            </button>
+          </div>
+          <div className="project-gallery__steps" role="group" aria-label={labels.choose}>
+            {slides.map(({ src }, index) => (
+              <button
+                key={src}
+                type="button"
+                className="project-gallery__step"
+                aria-label={labels.position(index, slides.length)}
+                aria-current={index === current ? 'true' : undefined}
+                onClick={() => setCurrent(index)}
+              >
+                <span aria-hidden="true">{index + 1}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {isImageOpen && <ModalImage image={image} onClose={() => setIsImageOpen(false)} />}
+    </div>
   );
-}
+};
+
 export default ImageSlider;

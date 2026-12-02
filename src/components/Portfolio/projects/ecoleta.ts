@@ -17,14 +17,6 @@ const skills = [
 	postgresql,
 ];
 
-const images = [
-	ecoleta1,
-	ecoleta2,
-	ecoleta3,
-	ecoleta4,
-	ecoleta5
-];
-
 export const enEcoleta = {
 	id: "ecoleta",
   title: "Ecoleta",
@@ -35,7 +27,13 @@ export const enEcoleta = {
 	To enhance the user experience, the application also has a mobile version made with React Native and Typescript. Through this front, users can view nearby companies on a map, as well as detailed information about their locations and types of waste that are accepted.\n\n
 	
 	Ecoleta was a project carried out during the NextLevelWeek course by Rocketseat in 2020, which helps preserve the environment and connect people and companies committed to sustainability.`,
-	images,
+	images: [
+    { src: ecoleta1, alt: "Ecoleta home page with a button to register a recycling collection point" },
+    { src: ecoleta2, alt: "Collection point registration form with an image upload field" },
+    { src: ecoleta3, alt: "Business details and a map for selecting the collection point location" },
+    { src: ecoleta4, alt: "Six selectable waste categories, including batteries, electronics, and organic waste" },
+    { src: ecoleta5, alt: "Mobile view with a map of nearby collection points and filters by waste category" },
+  ],
   skills,
 };
 
@@ -49,6 +47,12 @@ export const ptEcoleta = {
 	Para complementar a experiência do usuário, a aplicação também possui uma versão mobile feita com React Native e Typescript. Através deste front, os usuários podem visualizar em um mapa as empresas mais próximas, bem como informações detalhadas sobre suas localizações e tipos de resíduos que são aceitos.\n\n
 	
 	A Ecoleta foi um projeto realizado durante o curso NextLevelWeek da Rocketseat em 2020, que ajuda a preservar o meio ambiente e a conectar pessoas e empresas comprometidas com a sustentabilidade.`,
-	images,
+	images: [
+    { src: ecoleta1, alt: "Página inicial da Ecoleta com botão para cadastrar um ponto de coleta" },
+    { src: ecoleta2, alt: "Formulário de cadastro de ponto de coleta com campo para enviar uma imagem" },
+    { src: ecoleta3, alt: "Dados do estabelecimento e mapa para selecionar a localização do ponto de coleta" },
+    { src: ecoleta4, alt: "Seis categorias selecionáveis de resíduos, incluindo pilhas, eletrônicos e resíduos orgânicos" },
+    { src: ecoleta5, alt: "Visualização móvel com mapa de pontos de coleta próximos e filtros por tipo de resíduo" },
+  ],
   skills,
 }

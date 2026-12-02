@@ -8,6 +8,7 @@ const Footer: React.FC = () => {
 
   const { getLanguage } = useLanguage();
   const data = dataset[getLanguage()];
+  const isPortuguese = getLanguage() === 'pt';
 
   return (
     <footer className="footer">
@@ -19,27 +20,27 @@ const Footer: React.FC = () => {
             <span className="footer__subtitle">{data.subtitle}</span>
           </div>
 
-          <ul className="footer__links">
-            {
-              data.menu.map((item, index) => (
-                <li key={index}>
-                  <a href={item.href} aria-label={`Link to ${item.text}`} className="footer__link">{item.text}</a>
+          <nav aria-label={isPortuguese ? 'Rodapé' : 'Footer'}>
+            <ul className="footer__links">
+              {data.menu.map(item => (
+                <li key={item.href}>
+                  <a href={item.href} className="footer__link">{item.text}</a>
                 </li>
-              ))
-            }
-          </ul>
+              ))}
+            </ul>
+          </nav>
 
           <div className="footer__socials">
             {
               data.socialmedia.map(({ icon: Icon, ...item}, index) => (
                 <a key={index} 
-                  aria-label={`Link to ${item.label}`}
+                  aria-label={item.label}
                   href={item.href} 
                   target="_blank" 
                   className="footer__social" 
                   rel="noreferrer"
                 >
-                  <Icon></Icon>
+                  <Icon aria-hidden="true" />
                 </a>
               ))
             }
@@ -47,12 +48,12 @@ const Footer: React.FC = () => {
 
         </div>
         <p className="footer__copy">
-          Based on <a href="https://github.com/bedimcode/responsive-portfolio-website-Alexa" 
+          {isPortuguese ? 'Baseado em' : 'Based on'} <a lang="en" href="https://github.com/bedimcode/responsive-portfolio-website-Alexa"
             target="_blank" rel="noreferrer"
           > Responsive Personal Website Alexa </a> 
-          by <a href=" https://github.com/bedimcode" target="_blank" className='bedimcode'> Bedimcode </a>
+          {isPortuguese ? 'por' : 'by'} <a href="https://github.com/bedimcode" target="_blank" rel="noreferrer" className="bedimcode"> Bedimcode </a>
           <br />
-          Copyright &#169; Eduardo Fertig Bastos. All rights reserved.
+          © Eduardo Fertig Bastos. {isPortuguese ? 'Todos os direitos reservados.' : 'All rights reserved.'}
             </p>
         </div>
     </footer>

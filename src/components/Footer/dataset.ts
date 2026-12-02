@@ -45,7 +45,7 @@ const dataset = {
     menu: [
       {
         href: '#home',
-        text: 'Home',
+        text: 'Início',
       },
       {
         href: '#about',

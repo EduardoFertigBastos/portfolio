@@ -1,9 +1,9 @@
-import React, { useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
-import brazil from 'assets/lang/brasil.webp'
-import usa from 'assets/lang/usa.webp'
-import { AiOutlineAppstore, AiOutlineClose } from 'react-icons/ai';
-import { BiMoon } from 'react-icons/bi';
+import brazil from 'assets/lang/brasil.webp';
+import usa from 'assets/lang/usa.webp';
+import { AiOutlineMenu } from 'react-icons/ai';
+import { BiMoon, BiSun } from 'react-icons/bi';
 import { MdOutlineGTranslate } from 'react-icons/md';
 
 import { useLanguage } from 'hooks/language';
@@ -12,94 +12,89 @@ import dataset from './dataset';
 import { Flag } from './style';
 
 const Header: React.FC = () => {
-  
   const { getLanguage, setLanguage } = useLanguage();
-  const data = dataset[getLanguage()];
+  const language = getLanguage();
+  const isPortuguese = language === 'pt';
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dark, setDark] = useState(() => localStorage.getItem('selected-theme') === 'dark');
+  const menuToggle = useRef<HTMLButtonElement>(null);
 
-  const handleMenu = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const navMenu = document.getElementById('nav-menu') as HTMLElement,
-      navToggle = document.getElementById('nav-toggle'),
-      navClose = document.getElementById('nav-close')
+  useEffect(() => {
+    document.body.classList.toggle('dark-theme', dark);
+    localStorage.setItem('selected-theme', dark ? 'dark' : 'light');
+    return () => { document.body.classList.remove('dark-theme'); };
+  }, [dark]);
 
-    if(navToggle){
-      navToggle.addEventListener('click', () => {
-        navMenu.classList.add('show-menu')
-      })
-      navMenu.classList.add('show-menu');
-    }
-
-    if(navClose){
-      navClose.addEventListener('click', () => {
-        navMenu.classList.remove('show-menu')
-      });
-    }
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 48em)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
   }, []);
-  
-  const handleTheme = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const themeButton = e.target as HTMLDivElement;
-    const darkTheme = 'dark-theme';
-    const iconTheme = 'uil-sun';
-    
-    // Previously selected topic (if user selected)
-    const selectedTheme = localStorage.getItem('selected-theme');
-    const selectedIcon = localStorage.getItem('selected-icon');
-    
-    // We obtain the current theme that the interface has by validating the dark-theme class
-    const getCurrentTheme = () => document.body.classList.contains(darkTheme) ? 'dark' : 'light';
-    const getCurrentIcon = () => themeButton.classList.contains(iconTheme) ? 'uil-moon' : 'uil-sun';
-    
-    // We validate if the user previously chose a topic
-    if (selectedTheme) {
-      // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
-      document.body.classList[selectedTheme === 'dark' ? 'add' : 'remove'](darkTheme);
-      themeButton.classList[selectedIcon === 'uil-moon' ? 'add' : 'remove'](iconTheme);
+
+  function handleEscape(event: React.KeyboardEvent<HTMLElement>) {
+    if (event.key === 'Escape' && menuOpen) {
+      event.preventDefault();
+      setMenuOpen(false);
+      menuToggle.current?.focus();
     }
-    
-    // Add or remove the dark / icon theme
-    document.body.classList.toggle(darkTheme);
-    themeButton.classList.toggle(iconTheme);
-    // We save the theme and the current icon that the user chose
-    localStorage.setItem('selected-theme', getCurrentTheme());
-    localStorage.setItem('selected-icon', getCurrentIcon());
-  }, []);
-  
+  }
+
+  function followSection(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    document.getElementById(href.slice(1))?.focus({ preventScroll: true });
+    setMenuOpen(false);
+  }
+
   return (
-    <header className="header scroll-header" id="header">
-      <nav className="nav container">
-        <a href="#home" className="nav__logo">Eduardo Fertig Bastos</a>
-        <div className="nav__menu" id="nav-menu">
-          <ul className="nav__list grid">
-            {
-              data.map((topic, index) => (
-                <li key={index} className="nav__item">
-                  <a href={topic.href} className="nav__link active-link">
-                      <i className={`${topic.icon} nav__icon`}></i> {topic.text}
-                  </a>
-                </li>
-              ))    
-            }
-              
-          </ul>
-          <AiOutlineClose className="nav__close nav__icon" id="nav-close"></AiOutlineClose>
-        </div>
+    <header className="header" id="header">
+      <nav className="nav container" aria-label={isPortuguese ? 'Principal' : 'Main'} onKeyDown={handleEscape}>
+        <a href="#home" className="nav__logo" onClick={event => followSection(event, '#home')}>
+          Eduardo Fertig Bastos
+        </a>
         <div className="nav__btns">
-          <div onClick={handleTheme}>
-            <BiMoon className="change-theme" id="theme-button" ></BiMoon>
-          </div>
-          <div onClick={() => setLanguage(getLanguage()  === 'en' ? 'pt' : 'en')}>
-            <MdOutlineGTranslate className="change-theme" id="theme-button"></MdOutlineGTranslate>
-          </div>
-          <div>
-            <Flag className='flag-lang' src={getLanguage() === 'en' ? usa : brazil} alt="Idioma" />
-          </div>
-          
-          <div className="nav__toggle" id="nav-toggle" onClick={handleMenu}>
-              <AiOutlineAppstore className="nav__icon"></AiOutlineAppstore>
-          </div>
+          <button
+            type="button"
+            className="nav__control"
+            aria-label={isPortuguese ? 'Tema escuro' : 'Dark theme'}
+            aria-pressed={dark}
+            onClick={() => setDark(current => !current)}
+          >
+            {dark ? <BiSun aria-hidden="true" /> : <BiMoon aria-hidden="true" />}
+          </button>
+          <button
+            type="button"
+            className="nav__control"
+            onClick={() => setLanguage(isPortuguese ? 'en' : 'pt')}
+          >
+            <MdOutlineGTranslate aria-hidden="true" />
+            <span lang={isPortuguese ? 'en' : 'pt-BR'}>{isPortuguese ? 'English' : 'Português'}</span>
+            <Flag src={isPortuguese ? usa : brazil} alt="" />
+          </button>
+          <button
+            ref={menuToggle}
+            type="button"
+            className="nav__control nav__toggle"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            aria-controls="nav-menu"
+            onClick={() => setMenuOpen(open => !open)}
+          >
+            <AiOutlineMenu aria-hidden="true" />
+          </button>
         </div>
+        <ul className={`nav__list${menuOpen ? ' nav__list--open' : ''}`} id="nav-menu">
+          {dataset[language].map(({ href, text }) => (
+            <li key={href}>
+              <a href={href} className="nav__link" onClick={event => followSection(event, href)}>{text}</a>
+            </li>
+          ))}
+        </ul>
       </nav>
     </header>
-  )
+  );
 };
 
 export default Header;

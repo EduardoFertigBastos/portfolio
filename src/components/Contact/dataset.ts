@@ -37,7 +37,6 @@ const dataset = {
       project: 'Project',
       email: 'Email',
       message: 'Message',
-      button: 'Send Message',
     },
     socialmedia,
   },
@@ -46,7 +45,7 @@ const dataset = {
     subtitle: 'Entre em contato',
     address: {
       label: 'Localização',
-      location: 'Rio do Sul, SC, Brazil',
+      location: 'Rio do Sul, SC, Brasil',
     },
     form: {
       label: 'Me envie uma mensagem',
@@ -54,7 +53,6 @@ const dataset = {
       project: 'Projeto',
       email: 'Email',
       message: 'Mensagem',
-      button: 'Enviar Mensagem',
     },
     socialmedia,
   },

@@ -3,6 +3,7 @@ import React from 'react';
 import ptcv from 'assets/resume/curriculo-eduardofertigbastos.pdf';
 import encv from 'assets/resume/resume-eduardofertigbastos.pdf';
 import { BsDownload } from 'react-icons/bs';
+import { useLocation } from 'react-router-dom';
 
 import { useLanguage } from 'hooks/language';
 
@@ -11,22 +12,28 @@ import dataset from './dataset';
 const About: React.FC = () => {
 
   const { getLanguage } = useLanguage();
+  const { pathname } = useLocation();
   const data = dataset[getLanguage()];
+  const paragraphs = ([] as string[]).concat(data.description)
+    .flatMap(text => text.split(/(?:\\n){2,}|\n\s*\n/))
+    .map(paragraph => paragraph.trim())
+    .filter(Boolean);
 
   return (
-    <section className="about section" id="about">
+    <section className="about section" id="about" tabIndex={-1}>
       <h2 className="section__title">{data.title}</h2>
       <span className="section__subtitle">{data.subtitle}</span>
 
       <div className="about__container container">
-        <img src={data.photo} alt="Eu" className="about__img" />
+        <img src={data.photo} alt="Eduardo Fertig Bastos" className="about__img" />
 
           <div className="about__data">
-            <p className="about__description">
-              {data.description}
-              <br /><br />
-              {data.description2}
-            </p>
+            <div className="about__description">
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p>{data.description2}</p>
+            </div>
             
             <div className="about__info">
               {
@@ -41,13 +48,15 @@ const About: React.FC = () => {
                 
 
             <div className="about__buttons">
+              <a href={`${pathname.replace(/\/$/, '')}/resume.html`} className="button button--flex">
+                {getLanguage() === 'pt' ? 'Ler currículo em inglês (HTML)' : 'Read résumé (HTML)'}
+              </a>
               <a href={getLanguage() === 'pt' ? ptcv : encv} 
                 download={getLanguage() === 'pt' ? 'pt_cv.pdf' : 'en_cv.pdf'}
-                rel="noreferrer"
-                target="_blank" 
                 className="button button--flex"
               >
-                  Download CV<BsDownload className="button__icon"></BsDownload>
+                  {getLanguage() === 'pt' ? 'Baixar currículo em inglês (PDF)' : 'Download CV (PDF)'}
+                  <BsDownload className="button__icon" aria-hidden="true" />
               </a>
             </div>
           </div>

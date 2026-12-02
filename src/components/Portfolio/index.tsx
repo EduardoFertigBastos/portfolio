@@ -1,102 +1,74 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 
 import { BiRightArrowAlt } from 'react-icons/bi';
 
 import { useLanguage } from 'hooks/language';
 
 import dataset from './dataset';
-import Project from './interface/Project';
+import galleryLabels from './galleryLabels';
+import ProjectImage from './interface/ProjectImage';
 import ModalProject from './ModalProject';
 import ModalImage from './ModalProject/ModalImage';
 
-const LIMIT_CHARACTERS_TO_SHOW_ON_RESUMED_DESCRIPTION = 220;
+const DESCRIPTION_LIMIT = 220;
+
+function getDescriptionText(description: string) {
+  if (description.length <= DESCRIPTION_LIMIT) return description;
+
+  const cutoff = description.lastIndexOf(' ', DESCRIPTION_LIMIT);
+  return `${description.slice(0, cutoff > 0 ? cutoff : DESCRIPTION_LIMIT)}…`;
+}
 
 const Portfolio: React.FC = () => {
-
   const { getLanguage } = useLanguage();
-  const data = dataset[getLanguage()];
-
-  const [isOpen, setIsOpen] = useState(false);
-  const [isOpenImage, setIsOpenImage] = useState(false);
-  const [image, setImage] = useState<string>();
-  const [project, setProject] = useState<string>('');
-
-
-  const getDescriptionText = useCallback((description: string) => {
-    if (description.length <= LIMIT_CHARACTERS_TO_SHOW_ON_RESUMED_DESCRIPTION) {
-      return description;
-    }
-    let reduced = description.slice(0, LIMIT_CHARACTERS_TO_SHOW_ON_RESUMED_DESCRIPTION);
-    let lastOccurrence = reduced.lastIndexOf(' ');
-    let result = reduced.substring(0, lastOccurrence);
-
-    return result + '...';
-  }, [LIMIT_CHARACTERS_TO_SHOW_ON_RESUMED_DESCRIPTION]);
-  
-  const handleSeeMore = useCallback((project:any) => {
-    setIsOpen(true);
-    setProject(project);
-  }, []);
+  const language = getLanguage();
+  const data = dataset[language];
+  const [projectId, setProjectId] = useState<string>();
+  const [image, setImage] = useState<ProjectImage>();
+  const project = data.projects.find(item => item.id === projectId);
 
   return (
-    <section className="portfolio section" id="portfolio">
+    <section className="portfolio section" id="portfolio" tabIndex={-1}>
       <h2 className="section__title">{data.title}</h2>
-      <span className="section__subtitle">
-        <a href="#a">
-          { data.subtitle1 }
-        </a> 
-        { data.subtitle2 }
-      </span>
+      <p className="section__subtitle">
+        <a href="https://github.com/EduardoFertigBastos?tab=repositories">
+          {language === 'pt' ? 'Ver repositórios no GitHub' : 'View repositories on GitHub'}
+        </a>
+      </p>
 
       <div className="portfolio__container container">
-        {
-          data.projects.map((project, index) => (
-            <div key={index} className="portfolio__content grid">
-              <figure className="portfolio__figure">
-                <img src={ project.images[0] } 
-                  alt={ project.images[0] } 
-                  className="portfolio__img" 
-                  onClick={() => {
-                    setIsOpenImage(true)
-                    setImage(project.images[0])
-                  }}
-                />
-              </figure>
-              <div className="portfolio__data">
-                <h3 className="portfolio__title">{ project.title }</h3>
-                <p className="portfolio__description">
-                  { 
-                    getDescriptionText(project.description)
-                  }
-                </p>
-                <button
-                  className="button button--flex button--small portfolio__button"
-                  onClick={() => handleSeeMore(project.id)}
-                >
-                  { data.seemore }
-                  <BiRightArrowAlt className="button__icon"></BiRightArrowAlt>
-                </button>
-                
-              </div>
+        {data.projects.map(item => (
+          <article key={item.id} className="portfolio__content grid">
+            <button
+              type="button"
+              className="image-trigger portfolio__figure"
+              aria-label={`${galleryLabels[language].enlarge}: ${item.title}. ${item.images[0].alt}`}
+              aria-haspopup="dialog"
+              onClick={() => setImage(item.images[0])}
+            >
+              <img src={item.images[0].src} alt={item.images[0].alt} className="portfolio__img" />
+            </button>
+            <div className="portfolio__data">
+              <h3 className="portfolio__title">{item.title}</h3>
+              <p className="portfolio__description">{getDescriptionText(item.description)}</p>
+              <button
+                type="button"
+                className="button button--flex button--small portfolio__button"
+                aria-label={`${data.seemore}: ${item.title}`}
+                aria-haspopup="dialog"
+                onClick={() => setProjectId(item.id)}
+              >
+                {data.seemore}
+                <BiRightArrowAlt className="button__icon" aria-hidden="true" />
+              </button>
             </div>
-          ))
-        }
-        
-        <ModalImage 
-          isOpen={isOpenImage} 
-          setIsOpen={setIsOpenImage}
-          image={image as string}
-        />
-
-        <ModalProject 
-          isOpen={isOpen} 
-          setIsOpen={setIsOpen}
-          project={project}
-        />
-
+          </article>
+        ))}
+        {image && <ModalImage image={image} onClose={() => setImage(undefined)} />}
+        {project && <ModalProject project={project} onClose={() => setProjectId(undefined)} />}
       </div>
     </section>
-  )
+  );
 };
 
 export default Portfolio;

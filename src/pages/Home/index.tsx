@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import './style.css';
 import About from "components/About";
@@ -13,14 +13,24 @@ import { useLanguage } from "hooks/language";
 
 
 const HomePage = () => {
-	const { language } = useLanguage();
-	document.documentElement.lang = language;
+	const { getLanguage } = useLanguage();
+	const isPortuguese = getLanguage() === 'pt';
+
+	useEffect(() => {
+		document.documentElement.lang = isPortuguese ? 'pt-BR' : 'en';
+		document.title = isPortuguese
+			? 'Eduardo Fertig Bastos | Portfólio'
+			: 'Eduardo Fertig Bastos | Portfolio';
+	}, [isPortuguese]);
 	
 	return (
 		<>
-			<Header></Header>
+			<a className="skip-link" href="#main-content">
+				{isPortuguese ? 'Pular para o conteúdo principal' : 'Skip to main content'}
+			</a>
+			<Header />
 
-			<main className="main">
+			<main className="main" id="main-content" tabIndex={-1}>
 				<Home></Home>
 				<About></About>
 

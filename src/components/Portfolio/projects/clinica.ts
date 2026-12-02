@@ -31,17 +31,6 @@ const skills = [
 	postgresql
 ];
 
-const images = [
-	c1,
-	c2,
-	c3,
-	c4,
-	c5,
-	c6,
-	c7,
-	c8
-];
-
 export const enClinica = {
 	id: 'clinica',
   title: "Psychologist Clinic Management",
@@ -50,7 +39,16 @@ export const enClinica = {
 	The appointment scheduling functionality allows the psychologist to register new clients and schedule appointments through a user-friendly modal. Appointment viewing is available by month, week, and day, allowing the psychologist to quickly view their schedule.\n\n
 	
 	The dashboard displays important statistical information, including the percentage of male, female, and other patients, number of appointments by month, week, and day, number of registered users, and a history of the last few months. Additionally, the application also allows for the registration of diagnoses and the creation of a detailed report about the client's file.`,
-	images,
+	images: [
+    { src: c1, alt: "Clinic dashboard with summary cards and charts for patients and appointments" },
+    { src: c2, alt: "Clinical report editor with a rich text field" },
+    { src: c3, alt: "Table of records with actions on each row" },
+    { src: c4, alt: "Clinic system sign-in screen" },
+    { src: c5, alt: "Appointment scheduling form over the calendar" },
+    { src: c6, alt: "Monthly appointment calendar" },
+    { src: c7, alt: "Weekly appointment calendar with a consultation on the time grid" },
+    { src: c8, alt: "Daily appointment calendar with a consultation on the time grid" },
+  ],
   skills,
 };
 
@@ -62,6 +60,15 @@ export const ptClinica = {
 	A funcionalidade de agendamento permite à psicóloga cadastrar novos clientes e marcar consultas através de um modal fácil de usar. A visualização de horários de atendimento está disponível por mês, semana e dia, permitindo que a psicóloga visualize rapidamente sua agenda.\n\n
 	
 	O dashboard apresenta informações estatísticas importantes, incluindo a porcentagem de pacientes do sexo masculino, feminino e outros, quantidade de consultas por mês, semana e dia, número de usuários cadastrados e um histórico dos últimos meses. Além disso, a aplicação também permite o cadastro de diagnósticos e a elaboração de um relatório detalhado sobre a ficha do cliente.`,
-	images,
+	images: [
+    { src: c1, alt: "Painel da clínica com cartões de resumo e gráficos de pacientes e consultas" },
+    { src: c2, alt: "Editor de relatório clínico com campo de texto formatável" },
+    { src: c3, alt: "Tabela de registros com ações em cada linha" },
+    { src: c4, alt: "Tela de login do sistema da clínica" },
+    { src: c5, alt: "Formulário de agendamento de consulta sobre o calendário" },
+    { src: c6, alt: "Calendário mensal de consultas" },
+    { src: c7, alt: "Calendário semanal com uma consulta na grade de horários" },
+    { src: c8, alt: "Calendário diário com uma consulta na grade de horários" },
+  ],
   skills,
 }
