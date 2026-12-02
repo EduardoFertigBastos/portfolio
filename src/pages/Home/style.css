@@ -15,7 +15,8 @@
     --button-hover: #332982;
     --button-border: var(--button-color);
     --focus-color: #282166;
-    --input-border: #696980;
+    --input-border: #7b7b95;
+    --control-hover: #e1e1fa;
     --error-color: #9e1530;
     --first-color-lighter: hsl(var(--hue-color), 92%, 85%);
     --title-color: hsl(var(--hue-color), 8%, 15%);
@@ -89,6 +90,7 @@ body.dark-theme {
     --button-border: var(--input-border);
     --focus-color: #d7d9ff;
     --input-border: #999cb4;
+    --control-hover: #303550;
     --error-color: #ffa8b9;
     --text-color-light: #bfc0cd;
     color-scheme: dark;
@@ -137,13 +139,25 @@ button {
 }
 
 :focus-visible {
-    outline: 3px solid var(--focus-color);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 3px var(--body-color);
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--body-color);
 }
 
 :focus {
     scroll-margin: .5rem;
+}
+
+:is(main, section)[tabindex="-1"]:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+main:focus-visible .home__title,
+section:focus-visible :is(.section__title, .home__title) {
+    text-decoration: underline;
+    text-decoration-thickness: .1em;
+    text-underline-offset: .18em;
 }
 
 .skip-link {
@@ -269,15 +283,16 @@ img {
     gap: .35rem;
     min-width: 2.5rem;
     padding: .25rem .5rem;
-    border: 1px solid var(--input-border);
+    border: 1px solid transparent;
     border-radius: .5rem;
-    background: var(--container-color);
+    background: var(--input-color);
     color: var(--title-color);
 }
 
 .nav__control:hover,
-.icon-button:hover {
-    background-color: var(--input-color);
+.icon-button:hover,
+.project-gallery__step:hover {
+    background-color: var(--control-hover);
 }
 
 .nav__control svg,
@@ -903,12 +918,6 @@ img {
     color: var(--first-color);
 }
 
-.contact__content {
-    background-color: var(--input-color);
-    border-radius: .5rem;
-    padding: .75rem 1rem .25rem ;
-}
-
 .contact__label {
     display: block;
     margin-bottom: .25rem;
@@ -917,17 +926,21 @@ img {
 }
 
 .contact__input {
+    display: block;
     width: 100%;
     background-color: var(--input-color);
     color: var(--text-color);
     font-family: var(--body-font);
     font-size: var(--normal-font-size);
     border: 1px solid var(--input-border);
-    border-radius: .25rem;
-    min-height: 2.5rem;
+    border-radius: .5rem;
+    min-height: 2.75rem;
     min-width: 0;
-    padding: .5rem;
-    margin-bottom: .5rem;
+    padding: .65rem .75rem;
+}
+
+textarea.contact__input {
+    resize: vertical;
 }
 
 .contact__input[aria-invalid="true"] {
@@ -940,7 +953,7 @@ img {
 }
 
 .contact__error:not(:empty) {
-    margin-bottom: .5rem;
+    margin-top: .5rem;
 }
 
 /*==================== FOOTER ====================*/
@@ -1337,18 +1350,38 @@ img {
 }
 
 .image-trigger {
+    position: relative;
     display: block;
     width: 100%;
     min-width: 0;
-    border: 2px solid var(--input-border);
-    border-radius: .5rem;
+    border: 0;
+    border-radius: .75rem;
     background-color: var(--container-color);
     overflow: hidden;
 }
 
 .image-trigger img {
     display: block;
+    border-radius: inherit;
     margin-inline: auto;
+}
+
+.image-trigger__zoom {
+    position: absolute;
+    inset-block-start: .5rem;
+    inset-inline-end: .5rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    background-color: #282166;
+    color: #fff;
+}
+
+.image-trigger:hover .image-trigger__zoom {
+    background-color: #4338a8;
 }
 
 .project-dialog {
@@ -1357,12 +1390,12 @@ img {
     margin: auto;
     width: min(60rem, calc(100% - 2rem));
     max-height: calc(100dvh - 2rem);
-    overflow: auto;
-    overscroll-behavior: contain;
-    border: 1px solid var(--input-border);
-    border-radius: .5rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 1rem;
     background-color: var(--body-color);
     color: var(--text-color);
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / .28);
 }
 
 .project-dialog::backdrop {
@@ -1374,6 +1407,9 @@ body:has(.project-dialog[open]) {
 }
 
 .project-dialog__body {
+    max-height: inherit;
+    overflow: auto;
+    overscroll-behavior: contain;
     padding: clamp(.75rem, 3vw, 2rem);
 }
 
@@ -1417,9 +1453,9 @@ body:has(.project-dialog[open]) {
     min-width: 2rem;
     min-height: 2rem;
     padding: .25rem;
-    border: 1px solid var(--input-border);
-    border-radius: .35rem;
-    background-color: var(--container-color);
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    background-color: var(--input-color);
     color: var(--title-color);
 }
 
@@ -1435,8 +1471,8 @@ body:has(.project-dialog[open]) {
     align-items: center;
     gap: .4rem;
     padding: .25rem .5rem;
-    border: 1px solid var(--input-border);
-    border-radius: .35rem;
+    border-radius: 1rem;
+    background-color: var(--input-color);
 }
 
 .project-dialog__skills svg {
@@ -1444,7 +1480,18 @@ body:has(.project-dialog[open]) {
 }
 
 @media (forced-colors: active) {
+    .nav__control,
+    .icon-button,
+    .project-gallery__step,
+    .image-trigger__zoom {
+        border-color: ButtonText;
+    }
+
     .project-gallery__step[aria-current="true"] {
-        border: 2px solid Highlight;
+        border-color: Highlight;
+    }
+
+    .project-dialog {
+        border: 1px solid CanvasText;
     }
 }

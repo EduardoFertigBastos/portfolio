@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+import { BiZoomIn } from 'react-icons/bi';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 
 import { useLanguage } from 'hooks/language';
@@ -35,6 +36,7 @@ const ImageSlider: React.FC<Props> = ({ slides }) => {
         onClick={() => setIsImageOpen(true)}
       >
         <img src={image.src} alt={image.alt} />
+        <span className="image-trigger__zoom" aria-hidden="true"><BiZoomIn /></span>
       </button>
       <p className="project-gallery__caption" role="status" aria-atomic="true">
         {labels.position(current, slides.length)}. {image.alt}

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { BiRightArrowAlt } from 'react-icons/bi';
+import { BiRightArrowAlt, BiZoomIn } from 'react-icons/bi';
 
 import { useLanguage } from 'hooks/language';
 
@@ -47,6 +47,7 @@ const Portfolio: React.FC = () => {
               onClick={() => setImage(item.images[0])}
             >
               <img src={item.images[0].src} alt={item.images[0].alt} className="portfolio__img" />
+              <span className="image-trigger__zoom" aria-hidden="true"><BiZoomIn /></span>
             </button>
             <div className="portfolio__data">
               <h3 className="portfolio__title">{item.title}</h3>
