@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résumé | Eduardo Fertig Bastos</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      max-width: 70ch;
+      margin: auto;
+      padding: 1rem;
+      background: Canvas;
+      color: CanvasText;
+      font: 1rem/1.6 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, h3 { line-height: 1.25; }
+    section + section { margin-block-start: 2rem; }
+    a { color: LinkText; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid CanvasText; outline-offset: 3px; }
+    .skip-link { position: absolute; inset-block-start: .5rem; transform: translateY(-200%); }
+    .skip-link:focus { transform: none; background: Canvas; padding: .5rem; }
+    li + li { margin-top: .25rem; }
+    @media print {
+      :root { color-scheme: light; }
+      .skip-link, .back-link { display: none; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#resume">Skip to résumé</a>
+  <header>
+    <a class="back-link" href="./">Back to portfolio</a>
+  </header>
+  <main id="resume" tabindex="-1">
+    <h1>Eduardo Fertig Bastos</h1>
+    <p><strong>Software Engineer</strong></p>
+    <p>Software Engineer with 7 years of experience building scalable, high-performance web applications — currently focused on frontend development with React, Next.js, and TypeScript in a global e-commerce environment. At Trafilea, I work on storefronts serving users across 10+ countries, contributing to internationalization, Core Web Vitals improvements, and subscription features that impact customer retention. My stack spans Next.js, React, Vue, Node.js, NestJS, and PostgreSQL.</p>
+    <ul>
+      <li>Rio do Sul, Brazil</li>
+      <li><a href="mailto:eduardofertigbastos@gmail.com">eduardofertigbastos@gmail.com</a></li>
+      <li><a href="tel:+5547991263351">+55 (47) 99126-3351</a></li>
+      <li><a href="https://www.linkedin.com/in/eduardo-fertig-bastos/">LinkedIn</a></li>
+      <li><a href="https://github.com/EduardoFertigBastos">GitHub</a></li>
+      <li><a href="./">Portfolio website</a></li>
+    </ul>
+    <section>
+      <h2>Work experience</h2>
+      <h3>Software Engineer at Trafilea</h3>
+      <p>04/2024 - Present · Montevideo, Uruguay, Remote</p>
+      <ul>
+        <li>Developed and optimized e-commerce frontend components using Next.js (v14), TypeScript, and SSR — including Product Detail Page elements (color/size selectors, image galleries) and credit-related flows, improving performance, SEO, and scalability across high-traffic storefronts.</li>
+        <li>Contributed to and maintained the Afrodita design system, building reusable components that ensured UI consistency and accelerated development across teams.</li>
+        <li>Contributed to the modularization of the frontend monorepo into reusable submodules, reducing code duplication and improving maintainability.</li>
+        <li>Implemented A/B tests to support data-driven decisions and conversion rate optimization.</li>
+        <li>Contributed to i18n for Shapermint, implementing support for English, Spanish, and French across international markets.</li>
+        <li>Monitored and improved Core Web Vitals (LCP, INP, CLS) using Datadog, proactively detecting and resolving production performance issues.</li>
+        <li>Delivered subscription features (Autoship and Club programs), contributing to customer retention and recurring revenue.</li>
+        <li>Implemented unit tests with Jest and supported incident response via PagerDuty to maintain production reliability.</li>
+        <li>Participated actively in cross-functional discussions with Product, Design, and Business stakeholders, contributing technical perspective during planning and shaping frontend decisions that aligned with broader product strategy.</li>
+      </ul>
+      <p><strong>Skills</strong> JavaScript, TypeScript, Next.js, React, HTML, CSS, Styled Components, NestJS, API, Cursor, Scrum</p>
+      <h3>Senior Software Engineer at Intellective</h3>
+      <p>04/2023 - 03/2024 · Mountain View, California, Remote</p>
+      <ul>
+        <li>Built and maintained Vue.js + TypeScript applications for ServiceNow, improving business process automation and operational efficiency.</li>
+        <li>Led creation of a PNPM monorepo enabling code sharing and reuse across company projects, significantly reducing duplication.</li>
+        <li>Refactored a legacy vanilla JavaScript codebase to Vue + TypeScript, improving maintainability, scalability, and enabling faster feature delivery.</li>
+        <li>Integrated the ChatGPT API to add intelligent, personalized user interactions — expanding platform capabilities with natural language processing.</li>
+        <li>Standardized project styling with Tailwind and SCSS, improving design consistency and developer collaboration.</li>
+        <li>Conducted technical interviews for frontend developer candidates, evaluating JavaScript fundamentals and problem-solving ability.</li>
+      </ul>
+      <p><strong>Skills</strong> JavaScript, TypeScript, Vue.js, Vuetify, Service Now, HTML, CSS, Tailwind, SCSS, Newsletter, API, ChatGPT, Scrum</p>
+      <h3>Software Engineer at Anonymous Internal Assessment System</h3>
+      <p>01/2023 - 12/2023 · Remote</p>
+      <ul>
+        <li>Led end-to-end development of an anonymous internal evaluation system — including form creation, dashboard with calendar visualization, and response analytics.</li>
+        <li>Built a RESTful API with Node.js following SOLID principles and DDD, structured into Controllers, Services, Repositories, and Validators.</li>
+        <li>Implemented security measures including data validation, prevention of duplicate submissions, and secure form link distribution via email.</li>
+        <li>Used Next.js with SSR for SEO optimization and React with Material UI for a dynamic, user-friendly interface.</li>
+        <li>Containerized with Docker and deployed with PostgreSQL + Prisma ORM; covered with Jest unit and end-to-end tests.</li>
+      </ul>
+      <p><strong>Skills</strong> Next.js, React JS, Node.js, JavaScript, TypeScript, HTML, CSS, Styled Components, Material UI, Zod, PostgreSQL, Docker, DDD, Scrum, Unit Tests</p>
+      <h3>Software Engineer at Points for Special Diet People</h3>
+      <p>08/2021 - 01/2023 · Remote</p>
+      <ul>
+        <li>Led development of a web application helping people with dietary restrictions (celiac, lactose intolerant) find compatible local establishments and products.</li>
+        <li>Built full-stack with React, Node.js, PostgreSQL, Prisma, and AWS S3 — applying DDD and SOLID principles for scalable architecture.</li>
+        <li>Implemented robust error handling and a user-friendly interface with Material UI, ensuring a seamless experience across user types.</li>
+      </ul>
+      <p><strong>Skills</strong> Node.js, Express, React JS, JavaScript, TypeScript, HTML, CSS, Styled Components, Material UI, PostgreSQL, Docker, DDD, AWS, Scrum, Unit Tests</p>
+      <h3>Software Engineer at ByNani</h3>
+      <p>01/2020 - 10/2020 · Rio do Sul, SC, Brazil</p>
+      <ul>
+        <li>Built a web application for a felt doll artist that drove a 300% increase in sales by expanding her online presence and enabling custom order requests.</li>
+        <li>Developed end-to-end with Laravel, PHP, PostgreSQL, and Docker — applying DDD principles for domain analysis and business rule modeling.</li>
+        <li>Delivered a unique product showcase (&quot;Meet the Art&quot; section) and a streamlined contact form that improved customer communication and conversion.</li>
+      </ul>
+      <p><strong>Skills</strong> Laravel, PHP, OOP, HTML, CSS, Javascript, JQuery, Bootstrap, PostgreSQL, Docker, DDD, Scrum, AWS</p>
+      <h3>Software Engineer at JVS Sistemas</h3>
+      <p>11/2020 - 05/2022 · Rio do Sul, SC, Brazil</p>
+      <ul>
+        <li>Played a key role in developing a Laravel-based system to replace the company&#x27;s legacy system, focusing on automation and efficiency.</li>
+        <li>Customized components, including a Tree component based on Jstree for data visualization and manipulation.</li>
+        <li>Data modeling and index creation. Handled Systems with PostgreSQL, SQLite, MongoDB and SQLServer.</li>
+        <li>Instructed and trained new juniors who joined the company.</li>
+        <li>Utilized Scrum with user stories for effective communication with the client, ensuring project deliverables met their expectations.</li>
+        <li>Performed maintenance and added new features to several systems builts on Electron and Python, Java, Pure PHP, Angular with Typescript and PHP, React and Node, and on React Native.</li>
+      </ul>
+      <p><strong>Skills</strong> Laravel, PHP, OOP, HTML, CSS, JavaScript, jQuery, PostgreSQL, Angular, TypeScript, Python, Java, SQLite, SQL Server, Docker, MongoDB, React Native, AWS, Unit Tests</p>
+      <h3>Software Engineer at Psychology Clinic System</h3>
+      <p>06/2021 - 12/2021 · Rio do Sul, SC, Brazil</p>
+      <ul>
+        <li>Built a web application for a psychology clinic to manage consultations, diagnoses, and reports — with calendar visualization and data dashboards improving daily workflow.</li>
+        <li>Developed a RESTful API using Laravel following SOLID principles, with layered architecture (Controllers, Services, Repositories, Validators).</li>
+        <li>Applied DDD for domain modeling and containerized deployment with Docker + PostgreSQL.</li>
+      </ul>
+      <p><strong>Skills</strong> Laravel, PHP, OOP, HTML, CSS, Javascript, JQuery, Bootstrap, PostgreSQL, Docker, DDD, Scrum</p>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <h3>Bachelor of Information Systems</h3>
+      <p>UNIDAVI (<span lang="pt-BR">Centro Universitário para o Desenvolvimento do Alto Vale do Itajaí</span>)</p>
+      <p>01/2019 - 12/2022 · Rio do Sul, SC, Brazil</p>
+      <h3>Ignite React JS and Node.js</h3>
+      <p>Rocketseat · 03/2022 - 03/2024 · Remote</p>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <ul>
+        <li>JavaScript</li>
+        <li>TypeScript</li>
+        <li>Next.JS</li>
+        <li>React JS</li>
+        <li>Vue 3</li>
+        <li>React Native</li>
+        <li>Node.js</li>
+        <li>Laravel</li>
+        <li>PHP</li>
+        <li>PostgreSQL</li>
+        <li>SQL</li>
+        <li>MongoDB</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>Tailwind</li>
+        <li>Unit Tests</li>
+        <li>Material UI</li>
+        <li>AWS</li>
+        <li>API</li>
+        <li>Docker</li>
+        <li>Monorepo</li>
+        <li>GitHub</li>
+        <li>Jira</li>
+        <li>Scrum</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Certificates</h2>
+      <ul>
+        <li><a href="https://app.rocketseat.com.br/certificates/76b6cca3-acf0-41d5-a1a0-9ab4a9488be1">Node.js - Rocketseat (02/2024)</a></li>
+        <li><a href="https://app.rocketseat.com.br/certificates/f3c006a9-d5ff-487a-b4b8-0a45108c35a4">Clean Code - Rocketseat (02/2024)</a></li>
+        <li><a href="https://app.rocketseat.com.br/certificates/b3c9e94a-ca8a-4852-a929-2f6e43daf759">SEO - Rocketseat (02/2024)</a></li>
+        <li><a href="https://app.rocketseat.com.br/certificates/791912ab-518f-4f52-9afd-e7941ec1a585">Accessibility with React - Rocketseat (04/2024)</a></li>
+        <li><a href="https://coodesh.com/share/certificate/e7e9b8f0-b2f1-11ed-9234-83ca6ab9baf4">JavaScript - Coodesh (03/2023)</a></li>
+        <li><a href="https://coodesh.com/share/certificate/16311100-b88c-11ed-9234-1349fd7b2801">React JS - Coodesh (03/2023)</a></li>
+        <li><a href="https://coodesh.com/share/certificate/c3c02a30-b6da-11ed-9234-d592a0b5461c">Node.js - Coodesh (03/2023)</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Languages</h2>
+      <dl>
+        <dt>English</dt><dd>Professional working proficiency</dd>
+        <dt>Spanish</dt><dd>Professional working proficiency</dd>
+        <dt>Portuguese</dt><dd>Native</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
