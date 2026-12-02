@@ -1,171 +1,115 @@
-import { BsBraces, BsHddNetwork } from "react-icons/bs";
+import { BsBraces, BsHddNetwork, BsSpeedometer2, BsStars } from 'react-icons/bs';
+
+const frontendStack = ['React', 'Next.js', 'TypeScript', 'JavaScript'];
+const backendStack = ['Node.js', 'NestJS', 'PostgreSQL', 'Prisma', 'AWS S3', 'Docker'];
 
 const dataset = {
   en: {
     title: 'Skills',
-    subtitle: 'A little bit on my technical level',
+    subtitle: 'Technologies and engineering practices I work with',
     skills: [
       {
-        id: 1,
-        title: 'Development',
-        subtitle: 'Programming languages and databases',
+        id: 'frontend',
+        title: 'Frontend Engineering',
+        subtitle: 'Storefronts and server-rendered web applications',
         icon: BsBraces,
-        list: [
-          {
-            name: 'Javascript',
-            level: '100',
-          },
-          {
-            name: 'Typescript',
-            level: '100',
-          },
-          {
-            name: 'PHP',
-            level: '100',
-          },
-          {
-            name: 'HTML5',
-            level: '100',
-          },
-          {
-            name: 'CSS3',
-            level: '100',
-          },
-          {
-            name: 'PostgreSQL',
-            level: '100',
-          },
-          {
-            name: 'MongoDB',
-            level: '80',
-          },
-        ]
+        list: [...frontendStack, 'Server-side rendering (SSR)', 'Internationalization (i18n)'],
       },
       {
-        id: 2,
-        title: 'Frameworks & APIs',
-        subtitle: 'My favorite frameworks and APIs',
+        id: 'architecture',
+        title: 'Architecture & Web Performance',
+        subtitle: 'Shared systems and user experience',
+        icon: BsSpeedometer2,
+        list: [
+          'Design systems and reusable components',
+          'Frontend monorepos',
+          'Core Web Vitals (LCP, INP, CLS)',
+          'Web accessibility (WCAG)',
+          'A/B testing',
+        ],
+      },
+      {
+        id: 'backend',
+        title: 'Backend & Production Reliability',
+        subtitle: 'APIs, automated tests, and production operations',
         icon: BsHddNetwork,
         list: [
-          {
-            name: 'React JS',
-            level: '100',
-          },
-          {
-            name: 'Node.js',
-            level: '100',
-          },
-          {
-            name: 'Laravel',
-            level: '100',
-          },
-          {
-            name: 'Angular',
-            level: '50',
-          },
-          {
-            name: 'JQuery',
-            level: '100',
-          },
-          {
-            name: 'React Native',
-            level: '60',
-          },
-          {
-            name: 'Bootstrap',
-            level: '100',
-          },
-          {
-            name: 'Material UI',
-            level: '80',
-          },
-        ]
+          ...backendStack,
+          'REST APIs and microservices',
+          'Unit and end-to-end testing (Jest)',
+          'CI/CD with GitHub Actions',
+          'Observability and incident response (Datadog, PagerDuty)',
+        ],
       },
-    ]
+      {
+        id: 'ai',
+        title: 'AI-Assisted Engineering',
+        subtitle: 'Agents and development workflows',
+        icon: BsStars,
+        list: [
+          'AI-assisted development with Cursor and Grok Bot',
+          'Specialized agents and reusable skills',
+          'Multi-agent orchestration',
+          'Context engineering',
+          'Model Context Protocol (MCP) integrations',
+          'OpenAI API and LLM integration',
+        ],
+      },
+    ],
   },
   pt: {
     title: 'Habilidades',
-    subtitle: 'Um pouco sobre minhas habilidades técnicas',
+    subtitle: 'Tecnologias e práticas de engenharia que uso',
     skills: [
       {
-        id: 1,
-        title: 'Desenvolvimento',
-        subtitle: 'Linguagens de programação e bancos de dados',
+        id: 'frontend',
+        title: 'Engenharia de Front-end',
+        subtitle: 'Lojas virtuais e aplicações com renderização no servidor',
         icon: BsBraces,
-        list: [
-          {
-            name: 'Javascript',
-            level: '100',
-          },
-          {
-            name: 'Typescript',
-            level: '100',
-          },
-          {
-            name: 'PHP',
-            level: '100',
-          },
-          {
-            name: 'HTML5',
-            level: '100',
-          },
-          {
-            name: 'CSS3',
-            level: '100',
-          },
-          {
-            name: 'PostgreSQL',
-            level: '100',
-          },
-          {
-            name: 'MongoDB',
-            level: '80',
-          },
-        ]
+        list: [...frontendStack, 'Renderização no servidor (SSR)', 'Internacionalização (i18n)'],
       },
       {
-        id: 2,
-        title: 'Frameworks & APIs',
-        subtitle: 'Minhas frameworks e APIs preferidas',
+        id: 'architecture',
+        title: 'Arquitetura e Performance Web',
+        subtitle: 'Sistemas compartilhados e experiência do usuário',
+        icon: BsSpeedometer2,
+        list: [
+          'Design systems e componentes reutilizáveis',
+          'Monorepos de front-end',
+          'Core Web Vitals (LCP, INP, CLS)',
+          'Acessibilidade web (WCAG)',
+          'Testes A/B',
+        ],
+      },
+      {
+        id: 'backend',
+        title: 'Back-end e Confiabilidade',
+        subtitle: 'APIs, testes automatizados e operação em produção',
         icon: BsHddNetwork,
         list: [
-          {
-            name: 'React JS',
-            level: '100',
-          },
-          {
-            name: 'Node.js',
-            level: '100',
-          },
-          {
-            name: 'Laravel',
-            level: '100',
-          },
-          {
-            name: 'Angular',
-            level: '50',
-          },
-          {
-            name: 'JQuery',
-            level: '100',
-          },
-          {
-            name: 'React Native',
-            level: '60',
-          },
-          {
-            name: 'Bootstrap',
-            level: '100',
-          },
-          {
-            name: 'Material UI',
-            level: '80',
-          },
-        ]
+          ...backendStack,
+          'APIs REST e microsserviços',
+          'Testes unitários e de ponta a ponta (Jest)',
+          'CI/CD com GitHub Actions',
+          'Observabilidade e resposta a incidentes (Datadog, PagerDuty)',
+        ],
       },
-    ]
+      {
+        id: 'ai',
+        title: 'Engenharia Assistida por IA',
+        subtitle: 'Agentes e fluxos de desenvolvimento',
+        icon: BsStars,
+        list: [
+          'Desenvolvimento assistido por IA com Cursor e Grok Bot',
+          'Agentes especializados e habilidades reutilizáveis',
+          'Orquestração de múltiplos agentes',
+          'Engenharia de contexto',
+          'Integrações via Model Context Protocol (MCP)',
+          'API da OpenAI e integração de LLMs',
+        ],
+      },
+    ],
   },
-
-}
+};
 
 export default dataset;
